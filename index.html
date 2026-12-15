@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JEE Main 2027 Physics — 200 Active-Recall Formulas</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{
+  --bg:#f8fafc;--surface:#ffffff;--surface-2:#f1f5f9;--border:#e2e8f0;--border-strong:#cbd5e1;
+  --text:#0f172a;--muted:#64748b;--accent:#2563eb;--accent-soft:#eff6ff;
+  --basic-bg:#e0f2fe;--basic-fg:#0369a1;--adv-bg:#ffedd5;--adv-fg:#c2410c;
+  --ok:#16a34a;--ok-soft:#dcfce7;--warn:#d97706;--warn-soft:#fef3c7;
+  --math-bg:#f8fafc;--shadow:0 1px 3px rgba(15,23,42,.06),0 1px 2px rgba(15,23,42,.04);
+  --shadow-lg:0 20px 50px rgba(15,23,42,.18);
+}
+[data-theme="dark"]{
+  --bg:#0b1120;--surface:#111827;--surface-2:#1e293b;--border:#1f2937;--border-strong:#334155;
+  --text:#f1f5f9;--muted:#94a3b8;--accent:#60a5fa;--accent-soft:#172554;
+  --basic-bg:#0c4a6e;--basic-fg:#7dd3fc;--adv-bg:#7c2d12;--adv-fg:#fdba74;
+  --ok:#4ade80;--ok-soft:#052e16;--warn:#fbbf24;--warn-soft:#451a03;
+  --math-bg:#0f172a;--shadow:0 1px 3px rgba(0,0,0,.3);
+  --shadow-lg:0 20px 50px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14.5px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+.layout{display:flex;min-height:100vh}
+
+/* Sidebar */
+.sidebar{width:290px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:30}
+.brand{padding:16px 16px 12px;border-bottom:1px solid var(--border)}
+.brand h1{font-size:1.05rem;margin:0;letter-spacing:-.01em}
+.brand .sub{font-size:.78rem;color:var(--muted);margin-top:2px}
+.prog-wrap{margin-top:12px}
+.prog-meta{display:flex;justify-content:space-between;font-size:.76rem;color:var(--muted);margin-bottom:5px;font-weight:600}
+.prog-bar{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--ok));width:0;transition:width .25s ease}
+.cls-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:10px 12px;border-bottom:1px solid var(--border)}
+.cls-tab{border:1px solid transparent;background:transparent;padding:5px 6px;border-radius:6px;font-size:.78rem;font-weight:600;color:var(--muted);cursor:pointer}
+.cls-tab.active{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.ch-list{flex:1;overflow-y:auto;padding:8px}
+.ch-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:7px 10px;border:none;background:transparent;border-radius:7px;cursor:pointer;font-size:.82rem;color:var(--text);transition:background .12s}
+.ch-btn:hover{background:var(--surface-2)}
+.ch-btn.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.ch-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch-stat{font-size:.72rem;padding:1px 6px;border-radius:99px;background:var(--surface-2);color:var(--muted);flex-shrink:0;font-variant-numeric:tabular-nums}
+.ch-btn.active .ch-stat{background:var(--surface);color:var(--accent)}
+.ch-stat.done{background:var(--ok-soft);color:var(--ok)}
+.side-foot{padding:10px 12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:.76rem;color:var(--muted)}
+.link-btn{background:none;border:none;color:var(--muted);cursor:pointer;padding:2px 4px;border-radius:4px;font-size:.76rem}
+.link-btn:hover{color:#ef4444;text-decoration:underline}
+
+/* Main */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;flex-direction:column;gap:10px}
+.top-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.menu-btn{display:none;border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:7px 10px;cursor:pointer}
+.search-box{flex:1;min-width:200px;position:relative}
+.search-box input{width:100%;padding:8px 34px 8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);outline:none;transition:border-color .15s}
+.search-box input:focus{border-color:var(--accent)}
+.kbd{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:.7rem;color:var(--muted);border:1px solid var(--border);padding:0 5px;border-radius:4px;pointer-events:none}
+.btn{padding:7px 12px;border:1px solid var(--border);background:var(--surface);border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:500;display:inline-flex;align-items:center;gap:6px;transition:background .12s,border-color .12s;white-space:nowrap}
+.btn:hover{background:var(--surface-2);border-color:var(--border-strong)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{filter:brightness(1.06);background:var(--accent)}
+.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.pill-group{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.pill{padding:4px 10px;border-radius:99px;border:1px solid var(--border);background:var(--surface);font-size:.78rem;cursor:pointer;color:var(--muted);font-weight:500}
+.pill.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.count-lbl{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* Content & Cards */
+.content{max-width:940px;width:100%;margin:0 auto;padding:18px 24px 80px}
+.ch-section{margin-bottom:28px}
+.ch-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.ch-head h2{font-size:1rem;margin:0;letter-spacing:-.01em}
+.ch-head .meta{font-size:.76rem;color:var(--muted);white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:8px;box-shadow:var(--shadow);overflow:hidden;transition:border-color .15s}
+.card:hover{border-color:var(--border-strong)}
+.card.mastered{border-left:3px solid var(--ok)}
+.card.review{border-left:3px solid var(--warn)}
+.q{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;user-select:none}
+.num{font-size:.75rem;color:var(--muted);min-width:26px;font-variant-numeric:tabular-nums;font-weight:600}
+.tag{font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:5px;letter-spacing:.02em;text-transform:uppercase;flex-shrink:0}
+.tag.B{background:var(--basic-bg);color:var(--basic-fg)}
+.tag.A{background:var(--adv-bg);color:var(--adv-fg)}
+.desc{flex:1;font-weight:500}
+.st-badge{font-size:.72rem;font-weight:600;padding:2px 7px;border-radius:99px;flex-shrink:0}
+.st-badge.ok{background:var(--ok-soft);color:var(--ok)}
+.st-badge.rev{background:var(--warn-soft);color:var(--warn)}
+.chev{color:var(--muted);font-size:.75rem;transition:transform .18s;flex-shrink:0}
+.card.open .chev{transform:rotate(180deg)}
+.ans{display:none;border-top:1px solid var(--border);padding:14px 16px;background:var(--surface)}
+.card.open .ans{display:block}
+.tex-box{background:var(--math-bg);border:1px solid var(--border);border-radius:8px;padding:12px 14px;overflow-x:auto;text-align:center}
+.tex-box .katex-display{margin:.2em 0}
+.vars-title{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;margin:12px 0 6px}
+.vars{display:flex;flex-wrap:wrap;gap:6px}
+.var-chip{background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:4px 9px;font-size:.82rem;display:inline-flex;align-items:baseline;gap:5px}
+.var-sym{font-weight:600;color:var(--text)}
+.var-desc{color:var(--muted)}
+.card-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--border)}
+.act{padding:5px 11px;border-radius:7px;border:1px solid var(--border);background:var(--surface);font-size:.78rem;font-weight:600;cursor:pointer}
+.act:hover{background:var(--surface-2)}
+.act.ok.on{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.act.rev.on{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.empty{text-align:center;padding:56px 20px;color:var(--muted)}
+
+/* Flashcard Modal */
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-bg.open{display:flex}
+.modal{width:100%;max-width:680px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg);overflow:hidden;display:flex;flex-direction:column;max-height:90vh}
+.modal-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);font-size:.84rem}
+.modal-body{padding:24px 22px;overflow-y:auto;flex:1}
+.fc-meta{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);margin-bottom:12px;flex-wrap:wrap}
+.fc-q{font-size:1.15rem;font-weight:600;line-height:1.45;margin:0 0 18px}
+.fc-reveal-btn{width:100%;padding:28px 16px;border:2px dashed var(--border-strong);background:var(--surface-2);border-radius:10px;cursor:pointer;font-weight:600;color:var(--muted);transition:border-color .15s,color .15s}
+.fc-reveal-btn:hover{border-color:var(--accent);color:var(--accent)}
+.modal-foot{padding:12px 16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--math-bg)}
+.keys-hint{font-size:.74rem;color:var(--muted)}
+
+/* Mobile Drawer */
+.backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:25}
+@media(max-width:860px){
+  .sidebar{position:fixed;left:0;top:0;transform:translateX(-100%);transition:transform .2s ease}
+  .sidebar.open{transform:translateX(0)}
+  .backdrop.open{display:block}
+  .menu-btn{display:inline-flex}
+  .topbar{padding:10px 14px}
+  .content{padding:14px 14px 70px}
+}
+</style>
+</head>
+<body>
+<div class="backdrop" id="backdrop"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <h1>JEE Main 2027 Physics</h1>
+      <div class="sub">200 Active-Recall Standard Results</div>
+      <div class="prog-wrap">
+        <div class="prog-meta"><span id="progText">0 / 200 mastered</span><span id="progPct">0%</span></div>
+        <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      </div>
+    </div>
+    <div class="cls-tabs" id="clsTabs">
+      <button class="cls-tab active" data-cls="all">All (28)</button>
+      <button class="cls-tab" data-cls="11">Class 11</button>
+      <button class="cls-tab" data-cls="12">Class 12</button>
+    </div>
+    <div class="ch-list" id="chList"></div>
+    <div class="side-foot">
+      <span id="revCount">0 flagged</span>
+      <button class="link-btn" id="resetBtn">Reset progress</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="top-row">
+        <button class="menu-btn" id="menuBtn" aria-label="Chapters">☰</button>
+        <div class="search-box">
+          <input id="search" type="search" placeholder="Search formulas, chapters, or variables…">
+          <span class="kbd">/</span>
+        </div>
+        <button class="btn btn-primary" id="fcBtn">⚡ Flashcard Mode</button>
+        <button class="btn" id="togBtn">Reveal All</button>
+        <button class="btn" id="themeBtn" title="Toggle theme">🌙</button>
+      </div>
+      <div class="filters">
+        <div class="pill-group">
+          <button class="pill active" data-lvl="all">All Levels</button>
+          <button class="pill" data-lvl="B">Basic</button>
+          <button class="pill" data-lvl="A">Adv</button>
+          <span style="width:8px"></span>
+          <button class="pill active" data-st="all">All</button>
+          <button class="pill" data-st="unmastered">Unmastered</button>
+          <button class="pill" data-st="review">Review</button>
+          <button class="pill" data-st="mastered">Mastered</button>
+        </div>
+        <span class="count-lbl" id="countLbl"></span>
+      </div>
+    </header>
+    <main class="content" id="app"></main>
+  </div>
+</div>
+
+<div class="modal-bg" id="fcModal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-top">
+      <strong id="fcCounter">Card 1 / 1</strong>
+      <div style="display:flex;gap:6px">
+        <button class="btn" id="fcShuffle">🔀 Shuffle</button>
+        <button class="btn" id="fcClose">✕</button>
+      </div>
+    </div>
+    <div class="modal-body" id="fcBody"></div>
+    <div class="modal-foot">
+      <div style="display:flex;gap:6px">
+        <button class="btn" id="fcPrev">← Prev</button>
+        <button class="btn" id="fcNext">Next →</button>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="act rev" id="fcRev">⚑ Review (1)</button>
+        <button class="act ok" id="fcOk">✓ Got it (2)</button>
+      </div>
+      <div class="keys-hint">Space: reveal · 1/2: mark · ←/→: move</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+const DATA = String.raw`
+## 1. Units, Dimensions & Error Analysis (Class 11)
+B @@ Maximum relative error in a power-law quantity Z = A^a B^b / C^c @@ \frac{\Delta Z}{Z} = a\frac{\Delta A}{A} + b\frac{\Delta B}{B} + c\frac{\Delta C}{C} @@ \Delta Z/Z: max fractional error in Z; \Delta A,\Delta B,\Delta C: absolute errors; a,b,c: exponents
+B @@ Least count of a standard Vernier caliper @@ \text{LC} = 1\,\text{MSD} - 1\,\text{VSD} = \frac{1\,\text{MSD}}{N} @@ \text{MSD}: one main scale division; \text{VSD}: one vernier scale division; N: vernier divisions matching N-1 MSDs
+B @@ Least count of a screw gauge (micrometer) @@ \text{LC} = \frac{\text{Pitch}}{N} @@ \text{Pitch}: linear advance per full rotation; N: total circular scale divisions
+B @@ True reading of a measuring instrument accounting for zero error @@ \text{True Reading} = \text{MSR} + (\text{VSR or CSR})\times\text{LC} - (\text{Zero Error}) @@ \text{MSR}: main scale reading; \text{VSR/CSR}: coinciding vernier/circular division; \text{LC}: least count
+B @@ Conversion of numerical value of a physical quantity between two unit systems @@ n_2 = n_1 \left(\frac{M_1}{M_2}\right)^a \left(\frac{L_1}{L_2}\right)^b \left(\frac{T_1}{T_2}\right)^c @@ n_1,n_2: numerical values; M,L,T: fundamental mass, length, time units; a,b,c: dimensional exponents
+A @@ Maximum absolute error in focal length from the mirror/lens reciprocal relation @@ \frac{\Delta f}{f^2} = \frac{\Delta u}{u^2} + \frac{\Delta v}{v^2} @@ f: focal length; u: object distance; v: image distance; \Delta f,\Delta u,\Delta v: respective absolute errors
+
+## 2. Kinematics (1D, 2D & Relative Motion) (Class 11)
+B @@ Displacement covered during the n-th second under uniform acceleration @@ S_n = u + \frac{a}{2}(2n - 1) @@ S_n: displacement in n-th second; u: initial velocity; a: constant acceleration; n: integer second number
+B @@ Time of flight, maximum height, and horizontal range of a ground-to-ground projectile @@ T = \frac{2u\sin\theta}{g},\quad H = \frac{u^2\sin^2\theta}{2g},\quad R = \frac{u^2\sin 2\theta}{g} @@ u: launch speed; \theta: projection angle with horizontal; g: gravitational acceleration
+B @@ Standard trajectory equation of an oblique projectile @@ y = x\tan\theta - \frac{g x^2}{2 u^2 \cos^2\theta} @@ x,y: horizontal and vertical coordinates; u: launch speed; \theta: launch angle; g: gravity
+A @@ Projectile trajectory equation expressed in terms of horizontal range @@ y = x\tan\theta\left(1 - \frac{x}{R}\right) @@ x,y: coordinates; \theta: launch angle; R: total horizontal range
+A @@ Time of flight and maximum range of a projectile on an inclined plane @@ T = \frac{2u\sin(\alpha-\beta)}{g\cos\beta},\quad R_{\max} = \frac{u^2}{g(1 \pm \sin\beta)} @@ u: launch speed; \alpha: launch angle with horizontal; \beta: incline angle (+ up, - down); g: gravity
+A @@ Radius of curvature of a projectile path where velocity makes angle θ with horizontal @@ R_c = \frac{v^2}{g\cos\theta} = \frac{u^2\cos^2\theta_0}{g\cos^3\theta} @@ R_c: radius of curvature; v: instantaneous speed; u: initial speed; \theta_0,\theta: initial and instant angles; g: gravity
+B @@ Relative velocity vector and umbrella tilt angle for vertical rain @@ \vec{v}_{AB} = \vec{v}_A - \vec{v}_B,\quad \tan\theta = \frac{v_m}{v_r} @@ \vec{v}_{AB}: velocity of A relative to B; \theta: angle with vertical; v_m: person's speed; v_r: rain speed
+A @@ Heading angle and crossing time for the shortest (zero-drift) path across a river @@ \sin\theta = \frac{v_r}{v_{br}},\quad t = \frac{d}{\sqrt{v_{br}^2 - v_r^2}} @@ \theta: upstream angle from perpendicular; v_r: river speed; v_{br}: boat speed in still water; d: river width
+
+## 3. Laws of Motion & Friction (Class 11)
+B @@ Thrust force acting on a variable-mass rocket @@ F_{\text{thrust}} = v_{\text{rel}}\left|\frac{dm}{dt}\right| @@ F_{\text{thrust}}: rocket thrust; v_{\text{rel}}: exhaust gas speed relative to rocket; |dm/dt|: mass ejection rate
+B @@ Acceleration and string tension in an ideal Atwood machine @@ a = \frac{m_2 - m_1}{m_1 + m_2}g,\quad T = \frac{2m_1 m_2}{m_1 + m_2}g @@ m_1,m_2: suspended masses (m_2 > m_1); a: magnitude of acceleration; T: string tension; g: gravity
+B @@ Limiting static friction, angle of friction, and angle of repose @@ f_{s,\max} = \mu_s N,\quad \tan\lambda = \tan\theta_r = \mu_s @@ \mu_s: static friction coefficient; N: normal reaction; \lambda: angle of friction; \theta_r: angle of repose
+A @@ Minimum pulling force required to just start moving a block on a rough horizontal floor @@ F_{\min} = \frac{\mu_s m g}{\sqrt{1 + \mu_s^2}}\quad (\text{at }\theta = \tan^{-1}\mu_s) @@ F_{\min}: minimum pull force; \mu_s: static friction coefficient; m: block mass; \theta: pull angle above horizontal
+B @@ Maximum safe speed on a flat rough circular road @@ v_{\max} = \sqrt{\mu_s R g} @@ v_{\max}: maximum speed without skidding; \mu_s: static friction coefficient; R: turn radius; g: gravity
+A @@ Maximum and minimum safe speeds on a rough banked circular road @@ v_{\max/\min} = \sqrt{Rg\frac{\tan\theta \pm \mu_s}{1 \mp \mu_s\tan\theta}} @@ R: turn radius; \theta: banking angle; \mu_s: static friction coefficient; g: gravity
+A @@ Pseudo force and equilibrium tilt angle of a pendulum in a horizontally accelerating frame @@ \vec{F}_{\text{pseudo}} = -m\vec{a}_0,\quad \tan\theta = \frac{a_0}{g} @@ m: body mass; \vec{a}_0: frame acceleration; \theta: backward tilt angle from vertical; g: gravity
+
+## 4. Work, Energy & Power (Class 11)
+B @@ Work-energy theorem relating net work to kinetic energy change @@ W_{\text{net}} = \Delta K = \frac{1}{2}mv_f^2 - \frac{1}{2}mv_i^2 @@ W_{\text{net}}: work by all forces; \Delta K: change in kinetic energy; m: mass; v_i,v_f: initial and final speeds
+B @@ Conservative force vector from potential energy function @@ \vec{F} = -\nabla U = -\left(\frac{\partial U}{\partial x}\hat{i} + \frac{\partial U}{\partial y}\hat{j} + \frac{\partial U}{\partial z}\hat{k}\right) @@ \vec{F}: conservative force; U: potential energy; x,y,z: spatial coordinates
+B @@ Elastic potential energy stored in a deformed ideal spring @@ U = \frac{1}{2}kx^2 = \frac{F^2}{2k} @@ U: elastic potential energy; k: spring constant; x: extension or compression; F: restoring force
+B @@ Instantaneous mechanical power in terms of force and velocity @@ P = \frac{dW}{dt} = \vec{F}\cdot\vec{v} = Fv\cos\theta @@ P: instantaneous power; W: work; \vec{F}: force; \vec{v}: velocity; \theta: angle between F and v
+A @@ Critical speeds at lowest, horizontal, and highest points to loop a vertical circle (string) @@ v_L = \sqrt{5gR},\quad v_M = \sqrt{3gR},\quad v_H = \sqrt{gR} @@ v_L,v_M,v_H: minimum speeds at bottom, mid-height, and top; R: circle radius; g: gravity
+A @@ Difference in string tension between the lowest and highest points of a vertical circle @@ T_L - T_H = 6mg @@ T_L: tension at bottom; T_H: tension at top; m: bob mass; g: gravity
+A @@ Angle from the top where a particle sliding from rest on a smooth hemisphere loses contact @@ \cos\theta = \frac{2}{3},\quad h = \frac{2}{3}R @@ \theta: angle with vertical at separation; h: height above centre; R: hemisphere radius
+
+## 5. Centre of Mass, Momentum & Collisions (Class 11)
+B @@ Position vector of the centre of mass of a discrete system of particles @@ \vec{r}_{\text{cm}} = \frac{\sum m_i \vec{r}_i}{\sum m_i} @@ \vec{r}_{\text{cm}}: COM position vector; m_i: mass of i-th particle; \vec{r}_i: position vector of i-th particle
+A @@ Centre of mass of a uniform body with a removed cavity (negative mass method) @@ \vec{r}_{\text{cm}} = \frac{M\vec{r}_1 - m\vec{r}_2}{M - m} @@ M,\vec{r}_1: original body mass and COM; m,\vec{r}_2: removed cavity mass and COM
+A @@ Centre of mass heights from base for semicircular ring, disc, hollow and solid hemispheres @@ y_{\text{ring}} = \frac{2R}{\pi},\; y_{\text{disc}} = \frac{4R}{3\pi},\; y_{\text{h-hemi}} = \frac{R}{2},\; y_{\text{s-hemi}} = \frac{3R}{8} @@ y: COM height from flat base/diameter; R: radius of uniform body
+B @@ Coefficient of restitution for a 1D head-on collision @@ e = \frac{v_2 - v_1}{u_1 - u_2} @@ e: restitution coefficient; u_1,u_2: initial velocities; v_1,v_2: final velocities along line of impact
+A @@ Final velocities after a 1D head-on collision with restitution coefficient e @@ v_1 = \frac{(m_1 - em_2)u_1 + (1+e)m_2 u_2}{m_1 + m_2},\quad v_2 = \frac{(m_2 - em_1)u_2 + (1+e)m_1 u_1}{m_1 + m_2} @@ m_1,m_2: colliding masses; u_1,u_2: initial velocities; v_1,v_2: final velocities; e: restitution coefficient
+A @@ Kinetic energy lost during a 1D head-on inelastic collision @@ \Delta K = \frac{1}{2}\left(\frac{m_1 m_2}{m_1 + m_2}\right)(1 - e^2)(u_1 - u_2)^2 @@ \Delta K: KE loss; m_1,m_2: masses; e: restitution coefficient; u_1-u_2: relative approach speed
+A @@ Height after n-th bounce and total distance covered by a ball dropped on a floor @@ h_n = e^{2n}h,\quad D = h\left(\frac{1 + e^2}{1 - e^2}\right) @@ h: initial drop height; h_n: height after n bounces; D: total distance; e: restitution coefficient
+
+## 6. Rotational Motion (Class 11)
+B @@ Parallel axis theorem for moment of inertia @@ I = I_{\text{cm}} + Md^2 @@ I: moment of inertia about parallel axis; I_{\text{cm}}: MOI about COM axis; M: mass; d: axis separation
+B @@ Perpendicular axis theorem for a planar laminar body @@ I_z = I_x + I_y @@ I_x,I_y: MOIs about mutually perpendicular axes in the plane; I_z: MOI about perpendicular axis
+B @@ Standard moments of inertia about central symmetry axes (rod, ring, disc, hollow & solid sphere) @@ I_{\text{rod}} = \frac{ML^2}{12},\; I_{\text{ring}} = MR^2,\; I_{\text{disc}} = \frac{MR^2}{2},\; I_{\text{hs}} = \frac{2}{3}MR^2,\; I_{\text{ss}} = \frac{2}{5}MR^2 @@ M: body mass; L: rod length; R: radius; \text{hs/ss}: hollow/solid sphere
+B @@ Torque, angular momentum, and rotational form of Newton's second law @@ \vec{\tau} = \vec{r}\times\vec{F} = \frac{d\vec{L}}{dt},\quad \tau = I\alpha,\quad L = I\omega @@ \vec{\tau}: torque; \vec{L}: angular momentum; I: MOI; \alpha: angular acceleration; \omega: angular velocity
+B @@ Total kinetic energy of a rigid body in combined translation and rotation @@ K = \frac{1}{2}Mv_{\text{cm}}^2 + \frac{1}{2}I_{\text{cm}}\omega^2 @@ M: total mass; v_{\text{cm}}: COM speed; I_{\text{cm}}: MOI about COM; \omega: angular speed
+A @@ Linear acceleration of a symmetric body pure rolling down an inclined plane @@ a = \frac{g\sin\theta}{1 + k^2/R^2} @@ a: COM acceleration; g: gravity; \theta: incline angle; k: radius of gyration; R: body radius
+A @@ Minimum static friction coefficient required for pure rolling down an incline @@ \mu_{\min} = \frac{\tan\theta}{1 + R^2/k^2} @@ \mu_{\min}: minimum static friction coefficient; \theta: incline angle; R: radius; k: radius of gyration
+A @@ Speed of a body rolling without slipping from rest at the bottom of height h @@ v = \sqrt{\frac{2gh}{1 + k^2/R^2}} @@ v: COM speed at bottom; g: gravity; h: vertical height; k: radius of gyration; R: radius
+A @@ Instantaneous speed of a rim point at angular position θ from the contact point in pure rolling @@ v_P = 2v_{\text{cm}}\sin\left(\frac{\theta}{2}\right) @@ v_P: speed of rim point; v_{\text{cm}}: COM speed; \theta: central angle from bottom contact point
+A @@ Angular speed of a uniform hinged rod released from horizontal when it reaches vertical @@ \omega = \sqrt{\frac{3g}{L}} @@ \omega: angular speed at vertical; g: gravity; L: length of uniform rod
+
+## 7. Gravitation (Class 11)
+B @@ Variation of gravitational acceleration with altitude h (exact and small-h form) @@ g_h = \frac{g}{(1 + h/R)^2} \approx g\left(1 - \frac{2h}{R}\right)\quad (h \ll R) @@ g_h: gravity at height h; g: surface gravity; R: planet radius
+B @@ Variation of gravitational acceleration with depth d below the surface @@ g_d = g\left(1 - \frac{d}{R}\right) @@ g_d: gravity at depth d; g: surface gravity; R: planet radius
+A @@ Effective gravitational acceleration at latitude λ due to Earth's rotation @@ g' = g - R\omega^2\cos^2\lambda @@ g': effective gravity; g: true gravity; R: Earth radius; \omega: Earth angular speed; \lambda: latitude
+B @@ Gravitational potential inside and outside a uniform solid sphere @@ V_{\text{in}} = -\frac{GM}{2R^3}(3R^2 - r^2),\quad V_{\text{out}} = -\frac{GM}{r} @@ G: gravitational constant; M,R: sphere mass and radius; r: distance from centre
+B @@ Escape velocity from the surface of a spherical planet @@ v_e = \sqrt{\frac{2GM}{R}} = \sqrt{2gR} @@ v_e: escape speed; G: gravitational constant; M,R: planet mass and radius; g: surface gravity
+B @@ Orbital speed and time period of a circular satellite @@ v_o = \sqrt{\frac{GM}{r}},\quad T = 2\pi\sqrt{\frac{r^3}{GM}} @@ v_o: orbital speed; T: orbital period; r: orbit radius; M: planet mass; G: gravitational constant
+B @@ Kinetic, potential, and total mechanical energy of a satellite in a circular orbit @@ K = \frac{GMm}{2r},\quad U = -\frac{GMm}{r},\quad E = -\frac{GMm}{2r} = -K = \frac{U}{2} @@ m: satellite mass; M: planet mass; r: orbit radius; K,U,E: kinetic, potential, total energies
+A @@ Kepler's third law for an elliptical orbit and speed ratio at perihelion vs aphelion @@ T^2 = \frac{4\pi^2}{GM}a^3,\quad \frac{v_p}{v_a} = \frac{r_a}{r_p} = \frac{1+e}{1-e} @@ T: period; a: semi-major axis; v_p,v_a: perihelion and aphelion speeds; r_p,r_a: min/max distances; e: eccentricity
+
+## 8. Mechanical Properties of Solids (Class 11)
+B @@ Young's modulus and elastic elongation of a uniform wire under axial force @@ Y = \frac{F/A}{\Delta L/L},\quad \Delta L = \frac{FL}{AY} @@ Y: Young's modulus; F: axial force; A: cross-sectional area; L: original length; \Delta L: elongation
+B @@ Bulk modulus and compressibility of a material @@ B = -\frac{\Delta P}{\Delta V/V},\quad \kappa = \frac{1}{B} @@ B: bulk modulus; \Delta P: pressure change; \Delta V/V: volumetric strain; \kappa: compressibility
+B @@ Shear modulus (modulus of rigidity) and Poisson's ratio @@ \eta = \frac{F/A}{\phi},\quad \sigma = -\frac{\Delta r/r}{\Delta L/L} @@ \eta: shear modulus; F/A: shear stress; \phi: shear strain angle; \sigma: Poisson's ratio; r,L: radius and length
+A @@ Elastic potential energy density stored in a uniformly stretched wire @@ u = \frac{1}{2}\times\text{Stress}\times\text{Strain} = \frac{1}{2}Y\varepsilon^2 = \frac{\sigma_t^2}{2Y} @@ u: energy per unit volume; Y: Young's modulus; \varepsilon: longitudinal strain; \sigma_t: tensile stress
+A @@ Elongation of a heavy uniform hanging wire due to its own weight @@ \Delta L = \frac{MgL}{2AY} = \frac{\rho g L^2}{2Y} @@ M: wire mass; \rho: density; L: length; A: cross-section; Y: Young's modulus; g: gravity
+A @@ Thermal stress developed in a rigidly clamped rod upon temperature change @@ \sigma_{\text{th}} = Y\alpha\Delta T,\quad F = YA\alpha\Delta T @@ \sigma_{\text{th}}: thermal stress; F: thermal force; Y: Young's modulus; \alpha: linear expansion coeff; \Delta T: temp change
+
+## 9. Mechanical Properties of Fluids (Class 11)
+B @@ Hydrostatic pressure variation with depth in a stationary or vertically accelerating fluid @@ P = P_0 + \rho(g \pm a)h @@ P: pressure at depth h; P_0: surface pressure; \rho: fluid density; a: upward (+) or downward (-) acceleration
+A @@ Tilt angle of a liquid's free surface inside a horizontally accelerating container @@ \tan\theta = \frac{a}{g} @@ \theta: surface inclination with horizontal; a: horizontal container acceleration; g: gravity
+B @@ Equation of continuity and Bernoulli's theorem for steady ideal fluid flow @@ A_1 v_1 = A_2 v_2,\quad P + \frac{1}{2}\rho v^2 + \rho g h = \text{constant} @@ A: cross-section area; v: flow speed; P: static pressure; \rho: density; h: elevation
+B @@ Torricelli's efflux speed and horizontal range of a liquid jet from an orifice @@ v = \sqrt{2gh},\quad R = 2\sqrt{h(H - h)} @@ v: efflux speed; R: horizontal range; h: orifice depth below surface; H: total liquid height
+B @@ Stokes' viscous drag force and terminal velocity of a sphere in a viscous fluid @@ F_v = 6\pi\eta r v,\quad v_T = \frac{2r^2(\rho - \sigma)g}{9\eta} @@ \eta: viscosity; r: sphere radius; v_T: terminal speed; \rho,\sigma: sphere and fluid densities
+B @@ Poiseuille's formula for laminar volume flow rate through a cylindrical pipe @@ Q = \frac{\pi \Delta P\, r^4}{8\eta L} @@ Q: volume flow rate; \Delta P: pressure difference; r,L: pipe radius and length; \eta: viscosity
+B @@ Excess pressure inside a spherical liquid drop vs a soap bubble @@ \Delta P_{\text{drop}} = \frac{2T}{R},\quad \Delta P_{\text{bubble}} = \frac{4T}{R} @@ \Delta P: excess internal pressure; T: surface tension; R: radius of drop or bubble
+A @@ Capillary rise height of a liquid in a narrow vertical tube (Jurin's law) @@ h = \frac{2T\cos\theta}{\rho g r} @@ h: rise height; T: surface tension; \theta: contact angle; \rho: liquid density; r: capillary radius
+
+## 10. Thermal Properties of Matter & Heat Transfer (Class 11)
+B @@ Linear, areal, and volumetric thermal expansion relations for isotropic solids @@ \Delta L = L_0\alpha\Delta T,\quad \Delta V = V_0\gamma\Delta T,\quad \gamma = 3\alpha = \frac{3}{2}\beta @@ \alpha,\beta,\gamma: linear, areal, volumetric coefficients; L_0,V_0: initial length/volume; \Delta T: temp change
+A @@ Fractional change in time period of a metallic simple pendulum with temperature @@ \frac{\Delta T_p}{T_p} = \frac{1}{2}\alpha\Delta\theta @@ \Delta T_p/T_p: fractional period change (loss/gain per sec); \alpha: linear expansion coeff; \Delta\theta: temp rise
+B @@ Fourier's law of steady heat conduction and thermal resistance of a slab @@ H = \frac{dQ}{dt} = \frac{KA\Delta T}{L} = \frac{\Delta T}{R_{\text{th}}},\quad R_{\text{th}} = \frac{L}{KA} @@ H: heat current; K: thermal conductivity; A,L: slab area and thickness; \Delta T: temp diff; R_{\text{th}}: thermal resistance
+A @@ Equivalent thermal conductivity of two slabs joined in series and in parallel @@ K_s = \frac{L_1 + L_2}{L_1/K_1 + L_2/K_2},\quad K_p = \frac{K_1 A_1 + K_2 A_2}{A_1 + A_2} @@ K_1,K_2: conductivities; L_1,L_2: thicknesses in series; A_1,A_2: areas in parallel
+B @@ Stefan-Boltzmann law for radiant power emitted by a grey body @@ P = e\sigma A T^4,\quad P_{\text{net}} = e\sigma A(T^4 - T_0^4) @@ e: emissivity; \sigma: Stefan's constant; A: surface area; T,T_0: body and surrounding Kelvin temperatures
+B @@ Wien's displacement law for the peak emission wavelength of a blackbody @@ \lambda_m T = b \approx 2.898\times 10^{-3}\,\text{m}\cdot\text{K} @@ \lambda_m: wavelength of max spectral intensity; T: absolute temperature; b: Wien's constant
+A @@ Newton's law of cooling in differential and average-temperature approximate forms @@ -\frac{dT}{dt} = k(T - T_0),\quad \frac{T_1 - T_2}{t} = k\left(\frac{T_1 + T_2}{2} - T_0\right) @@ T_1,T_2: initial and final temps; T_0: surrounding temp; t: cooling time; k: cooling constant
+
+## 11. Kinetic Theory of Gases (Class 11)
+B @@ Kinetic pressure of an ideal gas in terms of density and rms molecular speed @@ P = \frac{1}{3}\rho v_{\text{rms}}^2 = \frac{1}{3}\frac{Nm}{V}v_{\text{rms}}^2 @@ P: gas pressure; \rho: density; N: molecule count; m: molecular mass; V: volume; v_{\text{rms}}: rms speed
+B @@ Root-mean-square, average, and most probable speeds of ideal gas molecules @@ v_{\text{rms}} = \sqrt{\frac{3RT}{M}},\quad v_{\text{avg}} = \sqrt{\frac{8RT}{\pi M}},\quad v_{\text{mp}} = \sqrt{\frac{2RT}{M}} @@ R: universal gas constant; T: Kelvin temperature; M: molar mass
+B @@ Internal energy, molar heat capacities, and adiabatic index from degrees of freedom f @@ U = \frac{f}{2}nRT,\quad C_v = \frac{f}{2}R,\quad C_p = \left(\frac{f}{2}+1\right)R,\quad \gamma = 1 + \frac{2}{f} @@ f: degrees of freedom; n: moles; C_v,C_p: molar heat capacities; \gamma: adiabatic index
+A @@ Equivalent adiabatic index of a non-reacting mixture of two ideal gases @@ \gamma_{\text{mix}} = \frac{n_1 C_{p1} + n_2 C_{p2}}{n_1 C_{v1} + n_2 C_{v2}} = \frac{\frac{n_1\gamma_1}{\gamma_1-1} + \frac{n_2\gamma_2}{\gamma_2-1}}{\frac{n_1}{\gamma_1-1} + \frac{n_2}{\gamma_2-1}} @@ n_1,n_2: moles; C_{p},C_{v}: molar heat capacities; \gamma_1,\gamma_2: adiabatic indices
+B @@ Mean free path of gas molecules @@ \lambda = \frac{1}{\sqrt{2}\pi n_v d^2} = \frac{k_B T}{\sqrt{2}\pi d^2 P} @@ \lambda: mean free path; n_v: number density; d: molecular diameter; k_B: Boltzmann constant; T,P: temp, pressure
+A @@ Average translational kinetic energy per molecule and per mole (equipartition) @@ \bar{E}_{\text{mol}} = \frac{3}{2}k_B T,\quad \bar{E}_{\text{mole}} = \frac{3}{2}RT @@ k_B: Boltzmann constant; R: universal gas constant; T: absolute temperature
+
+## 12. Thermodynamics (Class 11)
+B @@ First law of thermodynamics and Mayer's relation for an ideal gas @@ \Delta Q = \Delta U + W,\quad C_p - C_v = R @@ \Delta Q: heat supplied; \Delta U: internal energy change; W: work done by gas; C_p,C_v: molar heat capacities
+B @@ Work done by an ideal gas during a reversible isothermal process @@ W = nRT\ln\left(\frac{V_2}{V_1}\right) = nRT\ln\left(\frac{P_1}{P_2}\right) @@ n: moles; R: gas constant; T: constant Kelvin temp; V_1,V_2: volumes; P_1,P_2: pressures
+B @@ Adiabatic state relations and work done by an ideal gas @@ PV^\gamma = C,\; TV^{\gamma-1} = C,\; T^\gamma P^{1-\gamma} = C,\quad W = \frac{P_1 V_1 - P_2 V_2}{\gamma - 1} = \frac{nR(T_1 - T_2)}{\gamma - 1} @@ \gamma: adiabatic index; P,V,T: state variables; W: adiabatic work done by gas; C: constant
+A @@ Molar heat capacity of an ideal gas in a polytropic process P V^n = constant @@ C = C_v + \frac{R}{1 - n} = \frac{R}{\gamma - 1} + \frac{R}{1 - n} @@ C: polytropic molar heat capacity; C_v: constant-volume heat capacity; n: polytropic index; \gamma: C_p/C_v
+A @@ Ratio of slopes of an adiabatic curve to an isothermal curve on a P-V diagram @@ \frac{(dP/dV)_{\text{ad}}}{(dP/dV)_{\text{iso}}} = \gamma @@ dP/dV: slope on P-V graph; \gamma: adiabatic index C_p/C_v
+B @@ Thermal efficiency of a reversible Carnot heat engine @@ \eta = 1 - \frac{Q_2}{Q_1} = 1 - \frac{T_2}{T_1} @@ \eta: efficiency; Q_1,Q_2: heat absorbed and rejected; T_1,T_2: source and sink Kelvin temperatures
+B @@ Coefficient of performance of a Carnot refrigerator and its relation to Carnot efficiency @@ \beta = \frac{Q_2}{W} = \frac{T_2}{T_1 - T_2} = \frac{1 - \eta}{\eta} @@ \beta: COP; Q_2: heat extracted from cold reservoir; W: work input; T_1,T_2: hot and cold Kelvin temps
+
+## 13. Oscillations (SHM) (Class 11)
+B @@ Position, velocity, and acceleration relations in linear SHM @@ x = A\sin(\omega t + \phi),\quad v = \pm\omega\sqrt{A^2 - x^2},\quad a = -\omega^2 x @@ x: displacement; A: amplitude; \omega: angular frequency; \phi: initial phase; v,a: velocity, acceleration
+B @@ Kinetic, potential, and total mechanical energy of a linear SHM oscillator @@ K = \frac{1}{2}m\omega^2(A^2 - x^2),\quad U = \frac{1}{2}m\omega^2 x^2,\quad E = \frac{1}{2}m\omega^2 A^2 @@ m: mass; \omega: angular frequency; A: amplitude; x: displacement from mean position
+B @@ Spring-block oscillation period and equivalent stiffness for series and parallel springs @@ T = 2\pi\sqrt{\frac{m}{k}},\quad \frac{1}{k_s} = \frac{1}{k_1} + \frac{1}{k_2},\quad k_p = k_1 + k_2 @@ m: mass; k: spring constant; k_s,k_p: series and parallel equivalent spring constants
+A @@ Time period of a two-block spring system using reduced mass @@ T = 2\pi\sqrt{\frac{\mu}{k}},\quad \mu = \frac{m_1 m_2}{m_1 + m_2} @@ \mu: reduced mass; m_1,m_2: block masses; k: spring constant
+B @@ Time period of a simple pendulum and a physical (compound) pendulum @@ T_{\text{simple}} = 2\pi\sqrt{\frac{L}{g_{\text{eff}}}},\quad T_{\text{phys}} = 2\pi\sqrt{\frac{I}{mgd}} @@ L: string length; g_{\text{eff}}: effective gravity; I: MOI about pivot; d: pivot-to-COM distance
+A @@ Time period of a simple pendulum whose length is comparable to Earth's radius @@ T = 2\pi\sqrt{\frac{1}{g\left(\frac{1}{L} + \frac{1}{R}\right)}} @@ L: pendulum length; R: Earth's radius; g: surface gravity
+A @@ Oscillation periods of a liquid column in a U-tube and a bobbing floating cylinder @@ T_{\text{U}} = 2\pi\sqrt{\frac{L}{2g}},\quad T_{\text{cyl}} = 2\pi\sqrt{\frac{h}{g}} @@ L: total liquid column length in U-tube; h: equilibrium submerged depth of cylinder; g: gravity
+A @@ Resultant amplitude and phase of two collinear SHMs of the same frequency @@ A = \sqrt{A_1^2 + A_2^2 + 2A_1 A_2\cos\phi},\quad \tan\delta = \frac{A_2\sin\phi}{A_1 + A_2\cos\phi} @@ A_1,A_2: component amplitudes; \phi: phase difference; A,\delta: resultant amplitude and phase wrt first
+
+## 14. Waves & Acoustics (Class 11)
+B @@ Speed of a transverse mechanical wave along a stretched string @@ v = \sqrt{\frac{T}{\mu}} = \sqrt{\frac{T}{\rho A}} @@ v: wave speed; T: string tension; \mu: linear mass density; \rho,A: material density and area
+B @@ Laplace's formula for speed of sound in an ideal gas @@ v = \sqrt{\frac{\gamma P}{\rho}} = \sqrt{\frac{\gamma RT}{M}} @@ \gamma: adiabatic index; P,\rho: pressure, density; R: gas constant; T: Kelvin temp; M: molar mass
+B @@ Average power and intensity of a sinusoidal progressive wave @@ P_{\text{avg}} = \frac{1}{2}\mu v\omega^2 A^2,\quad I = \frac{1}{2}\rho v\omega^2 A^2 = \frac{(\Delta P_0)^2}{2\rho v} @@ \mu,\rho: linear/volume density; v: speed; \omega: angular freq; A: amplitude; \Delta P_0: pressure amplitude
+B @@ Sound intensity level in decibels and level difference @@ \beta = 10\log_{10}\left(\frac{I}{I_0}\right),\quad \Delta\beta = 10\log_{10}\left(\frac{I_2}{I_1}\right) @@ \beta: loudness in dB; I: sound intensity; I_0 = 10^{-12}\,\text{W/m}^2: threshold intensity
+A @@ Standing wave equation and spacing between consecutive nodes or antinodes @@ y = 2A\sin(kx)\cos(\omega t),\quad \Delta x_{\text{N-N}} = \Delta x_{\text{A-A}} = \frac{\lambda}{2} @@ A: component wave amplitude; k=2\pi/\lambda: wave number; \omega: angular freq; \lambda: wavelength
+A @@ Harmonic frequencies of a string, open organ pipe, and closed organ pipe @@ f_{\text{str/open}} = \frac{nv}{2L}\;(n=1,2,3\dots),\quad f_{\text{closed}} = \frac{(2n-1)v}{4L}\;(n=1,2,3\dots) @@ v: wave/sound speed; L: string/pipe length; n: harmonic/mode integer
+A @@ End correction of a closed organ pipe from first two resonance lengths @@ e = \frac{l_2 - 3l_1}{2},\quad v = 2f(l_2 - l_1) @@ e: end correction; l_1,l_2: first and second resonating air column lengths; f: tuning fork frequency; v: sound speed
+B @@ Beat frequency produced by superposition of two close frequencies @@ f_{\text{beat}} = |f_1 - f_2| @@ f_{\text{beat}}: beats per second; f_1,f_2: frequencies of the two sound sources
+
+## 15. Electrostatics (Charges, Fields & Gauss's Law) (Class 12)
+B @@ Coulomb's electrostatic force in vacuum and inside a dielectric medium @@ F = \frac{1}{4\pi\varepsilon_0 K}\frac{|q_1 q_2|}{r^2} @@ q_1,q_2: point charges; r: separation; \varepsilon_0: vacuum permittivity; K: dielectric constant (1 in vacuum)
+B @@ Electric field along the axis of a uniformly charged circular ring @@ E = \frac{1}{4\pi\varepsilon_0}\frac{Qx}{(R^2 + x^2)^{3/2}},\quad E_{\max}\text{ at }x = \pm\frac{R}{\sqrt{2}} @@ Q,R: ring charge and radius; x: axial distance from centre
+A @@ Electric field of an infinite line charge, infinite non-conducting sheet, and conducting plate @@ E_{\text{line}} = \frac{\lambda}{2\pi\varepsilon_0 r},\quad E_{\text{sheet}} = \frac{\sigma}{2\varepsilon_0},\quad E_{\text{cond}} = \frac{\sigma}{\varepsilon_0} @@ \lambda: linear charge density; \sigma: surface charge density; r: perpendicular distance
+B @@ Electric field on the axial and equatorial lines of a short electric dipole @@ E_{\text{ax}} = \frac{2kp}{r^3},\quad E_{\text{eq}} = \frac{kp}{r^3}\quad \left(k = \frac{1}{4\pi\varepsilon_0}\right) @@ p=q(2a): dipole moment; r: distance from dipole centre (r \gg a)
+A @@ Electric field magnitude and direction at a general point (r, θ) of a short electric dipole @@ E = \frac{kp}{r^3}\sqrt{1 + 3\cos^2\theta},\quad \tan\alpha = \frac{1}{2}\tan\theta @@ p: dipole moment; r,\theta: polar coordinates wrt dipole axis; \alpha: angle between E and position vector r
+B @@ Torque and potential energy of an electric dipole in a uniform electric field @@ \vec{\tau} = \vec{p}\times\vec{E},\quad U = -\vec{p}\cdot\vec{E} = -pE\cos\theta @@ \vec{p}: dipole moment; \vec{E}: uniform field; \theta: angle between p and E
+B @@ Gauss's law for total electric flux through a closed Gaussian surface @@ \Phi_E = \oint \vec{E}\cdot d\vec{A} = \frac{q_{\text{enc}}}{\varepsilon_0} @@ \Phi_E: net electric flux; \vec{E}: electric field; d\vec{A}: outward area vector; q_{\text{enc}}: enclosed charge
+A @@ Electric field inside and outside a uniformly charged non-conducting solid sphere @@ E_{\text{in}} = \frac{kQr}{R^3} = \frac{\rho r}{3\varepsilon_0},\quad E_{\text{out}} = \frac{kQ}{r^2} @@ Q,R: sphere charge and radius; \rho: volume charge density; r: distance from centre
+A @@ Electric field at the centre of a uniformly charged circular arc subtending angle θ @@ E = \frac{2k\lambda}{R}\sin\left(\frac{\theta}{2}\right) @@ \lambda: linear charge density; R: arc radius; \theta: subtended angle at centre; k=1/(4\pi\varepsilon_0)
+
+## 16. Electrostatic Potential & Capacitance (Class 12)
+B @@ Electric potential at a general point (r, θ) due to a short electric dipole @@ V = \frac{kp\cos\theta}{r^2} @@ V: potential; p: dipole moment; r: distance from centre; \theta: angle with dipole axis; k=1/(4\pi\varepsilon_0)
+A @@ Electric potential inside and outside a uniformly charged non-conducting solid sphere @@ V_{\text{in}} = \frac{kQ}{2R^3}(3R^2 - r^2),\quad V_{\text{out}} = \frac{kQ}{r} @@ Q,R: sphere charge and radius; r: distance from centre; k=1/(4\pi\varepsilon_0)
+B @@ Potential energy of two point charges and field-potential gradient relation @@ U = \frac{k q_1 q_2}{r},\quad \vec{E} = -\nabla V = -\left(\frac{\partial V}{\partial x}\hat{i} + \frac{\partial V}{\partial y}\hat{j} + \frac{\partial V}{\partial z}\hat{k}\right) @@ q_1,q_2: charges; r: separation; \vec{E}: electric field; V: electrostatic potential
+B @@ Capacitance of a parallel-plate capacitor with a partial dielectric slab of thickness t @@ C = \frac{\varepsilon_0 A}{d - t + t/K} @@ A: plate area; d: plate separation; t: slab thickness; K: dielectric constant
+A @@ Capacitance of isolated spherical, concentric spherical, and cylindrical capacitors @@ C_{\text{iso}} = 4\pi\varepsilon_0 R,\quad C_{\text{sph}} = \frac{4\pi\varepsilon_0 ab}{b - a},\quad C_{\text{cyl}} = \frac{2\pi\varepsilon_0 L}{\ln(b/a)} @@ R: isolated radius; a,b: inner and outer radii; L: cylinder length
+B @@ Energy stored in a capacitor and electrostatic energy density in an electric field @@ U = \frac{1}{2}CV^2 = \frac{Q^2}{2C} = \frac{1}{2}QV,\quad u_E = \frac{1}{2}K\varepsilon_0 E^2 @@ C: capacitance; V: voltage; Q: charge; u_E: energy per unit volume; E: field; K: dielectric constant
+A @@ Common potential and energy dissipated when connecting two charged capacitors @@ V_c = \frac{C_1 V_1 \pm C_2 V_2}{C_1 + C_2},\quad \Delta U = \frac{1}{2}\frac{C_1 C_2}{C_1 + C_2}(V_1 \mp V_2)^2 @@ C_1,C_2: capacitances; V_1,V_2: initial voltages (upper sign: like plates joined, lower: opposite)
+A @@ Electrostatic force of attraction between the plates of a charged parallel-plate capacitor @@ F = \frac{Q^2}{2\varepsilon_0 A} = \frac{1}{2}\varepsilon_0 A E^2 @@ F: attractive force; Q: plate charge; A: plate area; E: electric field between plates
+
+## 17. Current Electricity (Class 12)
+B @@ Drift velocity, carrier mobility, and their relation to electric current @@ v_d = \frac{eE\tau}{m} = \mu E,\quad I = n e A v_d,\quad J = \sigma E @@ v_d: drift speed; \tau: relaxation time; \mu: mobility; n: electron density; A: area; J: current density; \sigma: conductivity
+B @@ Resistance, microscopic resistivity, and temperature dependence of resistance @@ R = \rho\frac{L}{A},\quad \rho = \frac{m}{ne^2\tau},\quad R_T = R_0(1 + \alpha\Delta T) @@ \rho: resistivity; L,A: wire length and area; \alpha: temp coeff of resistance; \Delta T: temp rise
+A @@ New resistance when a conducting wire is stretched to n times its length at constant volume @@ R' = n^2 R = \left(\frac{L'}{L}\right)^2 R = \left(\frac{r}{r'}\right)^4 R @@ R,R': initial and final resistance; n=L'/L: stretch factor; r,r': initial and final wire radii
+B @@ Terminal voltage of a cell and condition for maximum power transfer to an external load @@ V = \mathcal{E} - Ir,\quad P_{\max} = \frac{\mathcal{E}^2}{4r}\;\;(\text{at } R = r) @@ \mathcal{E}: cell EMF; r: internal resistance; I: current; R: external load resistance
+A @@ Equivalent EMF and internal resistance of cells connected in parallel @@ \mathcal{E}_{\text{eq}} = \frac{\mathcal{E}_1/r_1 + \mathcal{E}_2/r_2}{1/r_1 + 1/r_2},\quad \frac{1}{r_{\text{eq}}} = \frac{1}{r_1} + \frac{1}{r_2} @@ \mathcal{E}_1,\mathcal{E}_2: cell EMFs (with polarity signs); r_1,r_2: internal resistances
+B @@ Balanced Wheatstone bridge and Meter Bridge unknown resistance relation @@ \frac{P}{Q} = \frac{R}{S},\quad X = R\left(\frac{100 - l}{l}\right) @@ P,Q,R,S: bridge arm resistances; X: unknown resistance; l: null length in cm from X's end
+A @@ Shunt resistance required to convert a galvanometer into an ammeter of range I @@ S = \frac{I_g G}{I - I_g} @@ S: parallel shunt resistance; G: galvanometer resistance; I_g: full-scale current; I: desired range
+A @@ High series resistance required to convert a galvanometer into a voltmeter of range V @@ R_s = \frac{V}{I_g} - G @@ R_s: series resistance; V: desired voltage range; I_g: full-scale current; G: galvanometer resistance
+
+## 18. Moving Charges & Magnetism (Class 12)
+B @@ Biot-Savart law and magnetic field at the centre of a current-carrying circular arc @@ d\vec{B} = \frac{\mu_0}{4\pi}\frac{I\,d\vec{l}\times\hat{r}}{r^2},\quad B_{\text{arc}} = \frac{\mu_0 I\theta}{4\pi R} @@ \mu_0: permeability of free space; I: current; R: arc radius; \theta: central angle in radians
+A @@ Magnetic field due to a finite straight current-carrying conductor @@ B = \frac{\mu_0 I}{4\pi d}(\sin\theta_1 + \sin\theta_2) @@ I: current; d: perpendicular distance from wire; \theta_1,\theta_2: angles from perpendicular to wire ends
+B @@ Magnetic field along the axis of a circular current-carrying loop of N turns @@ B = \frac{\mu_0 N I R^2}{2(R^2 + x^2)^{3/2}} @@ N: number of turns; I: current; R: loop radius; x: axial distance from centre
+B @@ Ampere's circuital law and magnetic field inside an ideal long solenoid and toroid @@ \oint \vec{B}\cdot d\vec{l} = \mu_0 I_{\text{enc}},\quad B_{\text{sol}} = \mu_0 n I,\quad B_{\text{tor}} = \frac{\mu_0 N I}{2\pi r} @@ n: turns per unit length; N: total turns; r: mean toroid radius; I_{\text{enc}}: enclosed current
+B @@ Lorentz force on a moving charge and magnetic force on a current-carrying wire @@ \vec{F} = q(\vec{E} + \vec{v}\times\vec{B}),\quad \vec{F}_m = I(\vec{L}\times\vec{B}) @@ q,\vec{v}: charge and velocity; \vec{E},\vec{B}: electric and magnetic fields; \vec{L}: displacement vector of wire
+A @@ Radius, time period, and helical pitch of a charge moving in a uniform magnetic field @@ r = \frac{mv\sin\theta}{qB},\quad T = \frac{2\pi m}{qB},\quad p = (v\cos\theta)T @@ m,q,v: mass, charge, speed; \theta: angle between v and B; r: helix radius; T: period; p: pitch
+B @@ Magnetic force per unit length between two long parallel current-carrying wires @@ \frac{F}{L} = \frac{\mu_0 I_1 I_2}{2\pi d} @@ F/L: force per unit length (attractive if same direction); I_1,I_2: currents; d: separation
+B @@ Torque on a planar current-carrying loop in a uniform magnetic field @@ \vec{\tau} = \vec{M}\times\vec{B},\quad \tau = NIAB\sin\theta @@ \vec{M}=NIA\hat{n}: magnetic dipole moment; N: turns; I: current; A: area; \theta: angle between M and B
+A @@ Current sensitivity and voltage sensitivity of a moving-coil galvanometer @@ S_I = \frac{\phi}{I} = \frac{NAB}{k},\quad S_V = \frac{\phi}{V} = \frac{NAB}{kR} @@ \phi: deflection; N,A: turns and area; B: radial magnetic field; k: torsional constant; R: coil resistance
+
+## 19. Magnetism & Matter (Class 12)
+B @@ Magnetic dipole moment of an orbiting electron and its relation to angular momentum @@ M = \frac{evr}{2} = \frac{e}{2m_e}L @@ M: magnetic moment; e,m_e: electron charge and mass; v,r: orbital speed and radius; L: angular momentum
+B @@ Magnetic field on the axial and equatorial lines of a short bar magnet @@ B_{\text{ax}} = \frac{\mu_0}{4\pi}\frac{2M}{r^3},\quad B_{\text{eq}} = \frac{\mu_0}{4\pi}\frac{M}{r^3} @@ M: magnetic dipole moment; r: distance from magnet centre (r \gg l)
+B @@ Torque and potential energy of a bar magnet in a uniform magnetic field @@ \vec{\tau} = \vec{M}\times\vec{B},\quad U = -\vec{M}\cdot\vec{B} = -MB\cos\theta @@ \vec{M}: magnetic dipole moment; \vec{B}: magnetic field; \theta: angle between M and B
+A @@ Time period of small angular oscillations of a bar magnet in a uniform magnetic field @@ T = 2\pi\sqrt{\frac{I}{MB}} @@ T: oscillation period; I: MOI about suspension axis; M: magnetic moment; B: field strength
+B @@ Relations among magnetic field B, magnetizing intensity H, magnetization M, χ, and μ_r @@ B = \mu_0(H + M),\quad M = \chi H,\quad \mu_r = 1 + \chi = \frac{\mu}{\mu_0} @@ H: magnetizing field; M: intensity of magnetization; \chi: magnetic susceptibility; \mu_r: relative permeability
+
+## 20. Electromagnetic Induction (Class 12)
+B @@ Faraday's law of induction and total induced charge flowing in a closed circuit @@ \mathcal{E} = -N\frac{d\Phi_B}{dt},\quad q = \frac{|\Delta\Phi_{\text{tot}}|}{R} = \frac{N|\Delta\Phi_B|}{R} @@ \mathcal{E}: induced EMF; N: turns; \Phi_B: magnetic flux per turn; q: induced charge; R: circuit resistance
+B @@ Motional EMF across a straight conductor moving in a uniform magnetic field @@ \mathcal{E} = (\vec{v}\times\vec{B})\cdot\vec{L} = Bvl\sin\theta @@ v: velocity; B: magnetic field; l: rod length; \theta: angle (for mutually perpendicular B, v, l, \sin\theta=1)
+A @@ Motional EMF induced across a conducting rod rotating about one end in a perpendicular B-field @@ \mathcal{E} = \frac{1}{2}B\omega L^2 = B f \pi L^2 @@ B: perpendicular field; \omega: angular speed; f: rotation frequency; L: rod length
+B @@ Self-inductance of a long solenoid and magnetic energy stored in an inductor @@ L = \mu_0 \mu_r n^2 A l = \frac{\mu_0 \mu_r N^2 A}{l},\quad U_B = \frac{1}{2}LI^2,\quad u_B = \frac{B^2}{2\mu_0} @@ n: turns/length; N: total turns; A,l: solenoid area and length; I: current; u_B: magnetic energy density
+A @@ Mutual inductance of two coaxial solenoids and coupling coefficient relation @@ M = \frac{\mu_0 N_1 N_2 A_{\text{inner}}}{l},\quad M = k\sqrt{L_1 L_2} @@ N_1,N_2: turns; A_{\text{inner}}: smaller cross-section; l: length; k \le 1: coupling factor; L_1,L_2: self-inductances
+A @@ Current growth and decay equations in a series LR DC circuit @@ I_{\text{grow}} = I_0\left(1 - e^{-t/\tau}\right),\quad I_{\text{decay}} = I_0 e^{-t/\tau},\quad \tau = \frac{L}{R} @@ I_0=\mathcal{E}/R: steady current; \tau=L/R: inductive time constant; t: elapsed time
+B @@ Instantaneous and peak EMF produced by a rotating AC generator coil @@ \mathcal{E} = NBA\omega\sin(\omega t),\quad \mathcal{E}_0 = NBA\omega @@ N,A: coil turns and area; B: magnetic field; \omega: angular speed; \mathcal{E}_0: peak EMF
+
+## 21. Alternating Current (Class 12)
+B @@ RMS and half-cycle average values of a sinusoidal alternating current or voltage @@ I_{\text{rms}} = \frac{I_0}{\sqrt{2}},\quad I_{\text{avg,half}} = \frac{2I_0}{\pi} @@ I_0: peak current amplitude; I_{\text{rms}}: root-mean-square value; I_{\text{avg,half}}: half-cycle mean
+B @@ Inductive reactance, capacitive reactance, and impedance of a series LCR circuit @@ X_L = \omega L,\quad X_C = \frac{1}{\omega C},\quad Z = \sqrt{R^2 + (X_L - X_C)^2} @@ \omega=2\pi f: angular freq; L,C,R: inductance, capacitance, resistance; Z: total impedance
+B @@ Phase difference between voltage and current in a series LCR circuit @@ \tan\phi = \frac{X_L - X_C}{R} = \frac{V_L - V_C}{V_R} @@ \phi: phase angle by which voltage leads current; V_L,V_C,V_R: component voltages
+B @@ Resonant angular frequency and quality factor (Q-factor) of a series LCR circuit @@ \omega_0 = \frac{1}{\sqrt{LC}},\quad Q = \frac{\omega_0 L}{R} = \frac{1}{R}\sqrt{\frac{L}{C}} = \frac{\omega_0}{\Delta\omega} @@ \omega_0: resonant angular frequency; Q: sharpness/quality factor; \Delta\omega: bandwidth
+B @@ Average power, power factor, and wattless current in an AC circuit @@ P_{\text{avg}} = V_{\text{rms}} I_{\text{rms}} \cos\phi,\quad \cos\phi = \frac{R}{Z},\quad I_{\text{wattless}} = I_{\text{rms}}\sin\phi @@ \cos\phi: power factor; R,Z: resistance and impedance; I_{\text{wattless}}: reactive current component
+A @@ Angular frequency of free electromagnetic oscillations in an ideal LC circuit @@ \omega = \frac{1}{\sqrt{LC}},\quad f = \frac{1}{2\pi\sqrt{LC}} @@ L: inductance; C: capacitance; \omega,f: angular and linear oscillation frequencies
+B @@ Ideal transformer voltage, current, turns ratio, and practical efficiency @@ \frac{V_s}{V_p} = \frac{N_s}{N_p} = \frac{I_p}{I_s},\quad \eta = \frac{V_s I_s}{V_p I_p} @@ V,I,N: voltage, current, turns; p,s: primary and secondary coils; \eta: efficiency
+
+## 22. Electromagnetic Waves (Class 12)
+B @@ Maxwell's displacement current in terms of changing electric flux @@ I_d = \varepsilon_0 \frac{d\Phi_E}{dt} = \varepsilon_0 A \frac{dE}{dt} @@ I_d: displacement current; \varepsilon_0: vacuum permittivity; \Phi_E: electric flux; A: capacitor plate area
+B @@ Speed of an electromagnetic wave in vacuum and in a linear non-conducting medium @@ c = \frac{1}{\sqrt{\mu_0 \varepsilon_0}},\quad v = \frac{1}{\sqrt{\mu\varepsilon}} = \frac{c}{\sqrt{\mu_r \varepsilon_r}} @@ c: vacuum light speed; v: wave speed in medium; \mu_r,\varepsilon_r: relative permeability and permittivity
+B @@ Relation between electric and magnetic field amplitudes in a plane EM wave @@ \frac{E_0}{B_0} = c \quad (\text{in vacuum}),\quad \hat{E}\times\hat{B} = \hat{k} @@ E_0,B_0: electric and magnetic field amplitudes; c: wave speed; \hat{k}: propagation unit vector
+B @@ Average total energy density and intensity (Poynting vector magnitude) of an EM wave @@ u_{\text{avg}} = \frac{1}{2}\varepsilon_0 E_0^2 = \frac{B_0^2}{2\mu_0},\quad I = u_{\text{avg}} c = \frac{E_0 B_0}{2\mu_0} @@ u_{\text{avg}}: average EM energy density; I: wave intensity (power per unit area); c: light speed
+A @@ Radiation pressure exerted by normally incident EM waves on absorbing vs reflecting surfaces @@ P_{\text{abs}} = \frac{I}{c},\quad P_{\text{ref}} = \frac{2I}{c} @@ P_{\text{abs}},P_{\text{ref}}: radiation pressure for total absorption and total reflection; I: intensity; c: light speed
+
+## 23. Ray Optics & Optical Instruments (Class 12)
+B @@ Spherical mirror formula, transverse magnification, and small-object longitudinal magnification @@ \frac{1}{v} + \frac{1}{u} = \frac{1}{f},\quad m = -\frac{v}{u} = \frac{f}{f-u},\quad m_L = -\frac{dv}{du} = -m^2 @@ u,v,f: object, image, focal distances (Cartesian sign convention); m,m_L: transverse, longitudinal magnification
+B @@ Snell's law, apparent depth, and normal shift through a parallel glass slab @@ \mu_1\sin i = \mu_2\sin r,\quad d_{\text{app}} = \frac{d_{\text{real}}}{\mu_{\text{rel}}},\quad \Delta x = t\left(1 - \frac{1}{\mu}\right) @@ \mu: refractive index; i,r: incidence/refraction angles; t: slab thickness; \Delta x: normal shift
+B @@ Critical angle for total internal reflection and radius of the circle of illuminance @@ \sin i_c = \frac{\mu_r}{\mu_d},\quad r = \frac{h}{\sqrt{\mu^2 - 1}} @@ i_c: critical angle; \mu_r,\mu_d: rarer/denser indices; r: bright circle radius at depth h in index \mu
+B @@ Refraction formula at a single spherical interface @@ \frac{\mu_2}{v} - \frac{\mu_1}{u} = \frac{\mu_2 - \mu_1}{R} @@ \mu_1,\mu_2: object-side and image-side indices; u,v: object/image distances; R: radius of curvature
+B @@ Lens Maker's formula and thin lens equation @@ \frac{1}{f} = \left(\frac{\mu_l}{\mu_m} - 1\right)\left(\frac{1}{R_1} - \frac{1}{R_2}\right),\quad \frac{1}{v} - \frac{1}{u} = \frac{1}{f} @@ \mu_l,\mu_m: lens and medium indices; R_1,R_2: surface radii; f: focal length; u,v: object/image distances
+A @@ Equivalent focal length of two thin lenses in contact and separated by distance d @@ \frac{1}{F} = \frac{1}{f_1} + \frac{1}{f_2} - \frac{d}{f_1 f_2},\quad P = P_1 + P_2 - d P_1 P_2 @@ F,P: equivalent focal length and power; f_1,f_2: individual focal lengths; d: separation (0 in contact)
+A @@ Equivalent focal length of a silvered thin lens (acting as a spherical mirror) @@ \frac{1}{F_{\text{eq}}} = \frac{1}{f_m} - \frac{2}{f_l},\quad P_{\text{eq}} = 2P_l + P_m @@ F_{\text{eq}}: equivalent mirror focal length; f_l: lens focal length; f_m: silvered mirror focal length (with signs)
+B @@ Prism deviation, minimum deviation refractive index, and thin-prism deviation @@ \delta = i + e - A,\quad \mu = \frac{\sin\left(\frac{A+\delta_m}{2}\right)}{\sin\left(\frac{A}{2}\right)},\quad \delta_{\text{thin}} = (\mu - 1)A @@ A: prism angle; i,e: incidence and emergence angles; \delta_m: minimum deviation; \mu: refractive index
+A @@ Magnifying power of simple microscope, compound microscope, and telescope (normal adjustment) @@ M_s = \frac{D}{f},\quad M_c = \frac{v_o}{u_o}\frac{D}{f_e} \approx \frac{L}{f_o}\frac{D}{f_e},\quad M_t = \frac{f_o}{f_e} @@ D=25\,\text{cm}: near point; f_o,f_e: objective/eyepiece focal lengths; L: tube length (add +1 to D/f_e at near point)
+
+## 24. Wave Optics (Class 12)
+B @@ Resultant intensity of two coherent interfering waves and ratio of maximum to minimum intensity @@ I = I_1 + I_2 + 2\sqrt{I_1 I_2}\cos\phi,\quad \frac{I_{\max}}{I_{\min}} = \left(\frac{\sqrt{I_1} + \sqrt{I_2}}{\sqrt{I_1} - \sqrt{I_2}}\right)^2 @@ I_1,I_2: individual intensities; \phi = \frac{2\pi}{\lambda}\Delta x: phase difference; \Delta x: path difference
+B @@ Fringe width and positions of n-th bright and dark fringes in YDSE @@ \beta = \frac{\lambda D}{d},\quad y_{n,\text{bright}} = n\beta,\quad y_{n,\text{dark}} = \left(n - \frac{1}{2}\right)\beta @@ \beta: fringe width; \lambda: wavelength; D: slit-to-screen distance; d: slit separation; n: fringe order
+A @@ Fringe shift in YDSE when a thin transparent slab is placed in front of one slit @@ \Delta y = \frac{(\mu - 1)t D}{d} = (\mu - 1)\frac{t}{\lambda}\beta @@ \Delta y: fringe pattern shift toward slab side; \mu,t: slab index and thickness; \beta: fringe width
+A @@ Fringe width when the entire YDSE setup is immersed in a liquid of index μ @@ \beta' = \frac{\beta}{\mu} = \frac{\lambda D}{\mu d} @@ \beta': new fringe width in liquid; \beta: air fringe width; \mu: liquid refractive index
+B @@ Minima condition and linear width of the central maximum in single-slit diffraction @@ a\sin\theta = n\lambda\;(n=1,2\dots),\quad W_0 = \frac{2\lambda D}{a} @@ a: slit width; \theta: angular position of n-th minimum; W_0: central maximum linear width; D: screen distance
+B @@ Malus's law for intensity of plane-polarized light transmitted through an analyzer @@ I = I_0\cos^2\theta @@ I: transmitted intensity; I_0: incident polarized intensity; \theta: angle between pass axes
+B @@ Brewster's law for the polarizing angle of reflection @@ \tan i_B = \mu,\quad i_B + r = 90^\circ @@ i_B: Brewster's angle; r: angle of refraction; \mu: refractive index of reflecting medium wrt incident medium
+
+## 25. Dual Nature of Radiation & Matter (Class 12)
+B @@ Energy and linear momentum of a single photon @@ E = h\nu = \frac{hc}{\lambda} \approx \frac{12400}{\lambda(\text{\AA})}\,\text{eV},\quad p = \frac{h}{\lambda} = \frac{E}{c} @@ h: Planck's constant; \nu,\lambda: frequency, wavelength; c: speed of light; p: photon momentum
+B @@ Einstein's photoelectric equation and stopping potential relation @@ K_{\max} = eV_0 = h\nu - \phi_0 = \frac{hc}{\lambda} - \frac{hc}{\lambda_0} @@ K_{\max}: max photoelectron KE; V_0: stopping potential; \phi_0: work function; \lambda_0: threshold wavelength
+B @@ Relation between threshold wavelength, threshold frequency, and work function @@ \phi_0 = h\nu_0 = \frac{hc}{\lambda_0} @@ \phi_0: metal work function; \nu_0: threshold frequency; \lambda_0: threshold wavelength
+B @@ de Broglie wavelength of a particle in terms of momentum and kinetic energy @@ \lambda = \frac{h}{p} = \frac{h}{mv} = \frac{h}{\sqrt{2mK}} @@ \lambda: de Broglie wavelength; p: momentum; m,v: mass, speed; K: kinetic energy
+A @@ de Broglie wavelength of a charged particle accelerated through potential V (and electron shortcut) @@ \lambda = \frac{h}{\sqrt{2mqV}},\quad \lambda_e \approx \frac{12.27}{\sqrt{V}}\,\text{\AA} @@ q,m: particle charge and mass; V: accelerating potential in volts; \lambda_e: electron wavelength
+A @@ Photon emission rate and radiation force of a monochromatic beam of power P @@ \frac{dN}{dt} = \frac{P\lambda}{hc},\quad F = \frac{P}{c}\;(\text{absorbed}),\quad F = \frac{2P}{c}\;(\text{reflected}) @@ dN/dt: photons per second; P: beam power; \lambda: wavelength; F: radiation force
+
+## 26. Atoms (Class 12)
+A @@ Distance of closest approach of an alpha particle in head-on Rutherford scattering @@ r_0 = \frac{1}{4\pi\varepsilon_0}\frac{2Ze^2}{K} @@ r_0: closest approach distance; Z: target atomic number; e: elementary charge; K: initial alpha KE
+B @@ Bohr's angular momentum quantization, orbital radius, and speed in hydrogen-like atoms @@ L = \frac{nh}{2\pi},\quad r_n = 0.529\frac{n^2}{Z}\,\text{\AA},\quad v_n = 2.18\times 10^6\frac{Z}{n}\,\text{m/s} @@ n: principal quantum number; Z: atomic number; r_n,v_n: n-th orbit radius and speed
+B @@ Total, kinetic, and potential energy of an electron in the n-th Bohr orbit @@ E_n = -13.6\frac{Z^2}{n^2}\,\text{eV},\quad K_n = -E_n,\quad U_n = 2E_n @@ E_n,K_n,U_n: total, kinetic, potential energies in n-th orbit; Z: atomic number
+B @@ Rydberg formula for the wavelength of emitted spectral lines @@ \frac{1}{\lambda} = RZ^2\left(\frac{1}{n_1^2} - \frac{1}{n_2^2}\right) @@ \lambda: emitted wavelength; R \approx 1.097\times 10^7\,\text{m}^{-1}: Rydberg constant; n_2 > n_1: orbit levels
+A @@ Maximum number of distinct emission spectral lines during de-excitation from n_2 to n_1 @@ N = \frac{(n_2 - n_1)(n_2 - n_1 + 1)}{2} @@ N: maximum spectral line count; n_2,n_1: initial higher and final lower energy levels
+A @@ Time period and orbital frequency scaling of an electron in the n-th Bohr orbit @@ T_n = \frac{2\pi r_n}{v_n} \propto \frac{n^3}{Z^2},\quad f_n = \frac{1}{T_n} \propto \frac{Z^2}{n^3} @@ T_n,f_n: orbital time period and frequency; n: orbit number; Z: atomic number
+
+## 27. Nuclei (Class 12)
+B @@ Empirical nuclear radius and constant nuclear mass density @@ R = R_0 A^{1/3}\;(R_0 \approx 1.2\,\text{fm}),\quad \rho = \frac{3u}{4\pi R_0^3} \approx 2.3\times 10^{17}\,\text{kg/m}^3 @@ R: nuclear radius; A: mass number; R_0: empirical constant; u: atomic mass unit; \rho: nuclear density
+B @@ Einstein's mass-energy equivalence and energy equivalent of 1 atomic mass unit @@ E = \Delta m\, c^2,\quad 1\,\text{u} \equiv 931.5\,\text{MeV} @@ \Delta m: mass change; c: light speed; 1\,\text{u}: unified atomic mass unit
+B @@ Mass defect and total nuclear binding energy of a nucleus @@ \Delta m = [Zm_p + (A-Z)m_n] - M_{\text{nuc}},\quad \text{BE} = \Delta m\,c^2 @@ Z: proton count; A-Z: neutron count; m_p,m_n: nucleon masses; M_{\text{nuc}}: actual nuclear mass
+B @@ Binding energy per nucleon and reaction Q-value from binding energies @@ \text{BE}/A = \frac{\Delta m\,c^2}{A},\quad Q = \sum \text{BE}_{\text{products}} - \sum \text{BE}_{\text{reactants}} @@ \text{BE}/A: stability measure; Q: energy released (>0 exothermic); \text{BE}: total binding energy
+A @@ Q-value of a nuclear reaction expressed in terms of reactant and product masses @@ Q = \left(\sum m_{\text{reactants}} - \sum m_{\text{products}}\right)c^2 @@ Q: reaction energy; m_{\text{reactants}},m_{\text{products}}: rest masses of reactants and products
+A @@ Kinetic energy sharing between two products in a two-body nuclear decay from rest @@ K_1 = \left(\frac{m_2}{m_1 + m_2}\right)Q,\quad K_2 = \left(\frac{m_1}{m_1 + m_2}\right)Q @@ K_1,K_2: kinetic energies of product masses m_1,m_2; Q: total energy released
+
+## 28. Semiconductor Electronics & Logic Gates (Class 12)
+B @@ Mass-action law for charge carrier concentrations at thermal equilibrium @@ n_e n_h = n_i^2 @@ n_e: free electron concentration; n_h: hole concentration; n_i: intrinsic carrier concentration
+B @@ Electrical conductivity of a semiconductor in terms of carrier mobilities @@ \sigma = \frac{1}{\rho} = e(n_e \mu_e + n_h \mu_h) @@ \sigma,\rho: conductivity and resistivity; e: elementary charge; \mu_e,\mu_h: electron and hole mobilities
+B @@ Dynamic (AC) resistance of a forward-biased p-n junction diode @@ r_d = \frac{\Delta V}{\Delta I} @@ r_d: dynamic resistance; \Delta V: small voltage change; \Delta I: corresponding diode current change
+A @@ Zener diode voltage regulator current balance and series resistor relation @@ I_s = I_Z + I_L,\quad R_s = \frac{V_{\text{in}} - V_Z}{I_s},\quad I_L = \frac{V_Z}{R_L} @@ V_{\text{in}},V_Z: input and Zener voltages; I_s,I_Z,I_L: series, Zener, load currents; R_s,R_L: series/load resistors
+B @@ De Morgan's theorems for Boolean algebra and logic gate simplification @@ \overline{A + B} = \bar{A}\cdot\bar{B},\quad \overline{A \cdot B} = \bar{A} + \bar{B} @@ A,B: binary logic inputs; +: OR; \cdot: AND; \bar{A}: NOT (inversion)
+`;
+
+/* Parse Data */
+const chapters = [], items = [];
+let curCh = null;
+DATA.trim().split('\n').forEach(raw => {
+  const line = raw.trim();
+  if (!line) return;
+  if (line.startsWith('## ')) {
+    const title = line.slice(3);
+    const cls = title.includes('Class 12') ? '12' : '11';
+    const short = title.replace(/^\d+\.\s*/, '').replace(/\s*\(Class.*\)/, '');
+    curCh = { id: chapters.length + 1, title, short, cls, items: [] };
+    chapters.push(curCh);
+    return;
+  }
+  const [lvl, desc, tex, vars = ''] = line.split(' @@ ');
+  const item = { id: items.length + 1, chId: curCh.id, chShort: curCh.short, cls: curCh.cls, lvl, desc, tex, vars };
+  items.push(item);
+  curCh.items.push(item);
+});
+
+/* State */
+const STORE_KEY = 'jee27_phys_progress_v1';
+const THEME_KEY = 'jee27_phys_theme_v1';
+let progress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); // id -> 'mastered' | 'review'
+const state = { cls: 'all', chId: 0, lvl: 'all', st: 'all', q: '', revealAll: false };
+const fc = { deck: [], idx: 0, shown: false };
+
+const $ = id => document.getElementById(id);
+const renderTex = (el, tex, displayMode = false) => {
+  if (window.katex) katex.render(tex, el, { displayMode, throwOnError: false });
+  else el.textContent = tex;
+};
+
+function buildVars(container, varsStr) {
+  container.innerHTML = '';
+  if (!varsStr) return;
+  varsStr.split('; ').forEach(pair => {
+    const i = pair.indexOf(': ');
+    const chip = document.createElement('span');
+    chip.className = 'var-chip';
+    if (i > 0) {
+      const sym = document.createElement('span');
+      sym.className = 'var-sym';
+      renderTex(sym, pair.slice(0, i), false);
+      const d = document.createElement('span');
+      d.className = 'var-desc';
+      d.textContent = pair.slice(i + 2);
+      chip.append(sym, d);
+    } else chip.textContent = pair;
+    container.append(chip);
+  });
+}
+
+function setStatus(id, val) {
+  if (progress[id] === val) delete progress[id];
+  else progress[id] = val;
+  localStorage.setItem(STORE_KEY, JSON.stringify(progress));
+  updateStats();
+  renderSidebar();
+}
+
+function getFiltered() {
+  const q = state.q.trim().toLowerCase();
+  return items.filter(it => {
+    if (state.cls !== 'all' && it.cls !== state.cls) return false;
+    if (state.chId && it.chId !== state.chId) return false;
+    if (state.lvl !== 'all' && it.lvl !== state.lvl) return false;
+    const st = progress[it.id] || '';
+    if (state.st === 'mastered' && st !== 'mastered') return false;
+    if (state.st === 'review' && st !== 'review') return false;
+    if (state.st === 'unmastered' && st === 'mastered') return false;
+    if (q && !`${it.desc} ${it.chShort} ${it.vars}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+
+function updateStats() {
+  let mastered = 0, review = 0;
+  items.forEach(it => {
+    if (progress[it.id] === 'mastered') mastered++;
+    else if (progress[it.id] === 'review') review++;
+  });
+  const pct = Math.round((mastered / items.length) * 100);
+  $('progText').textContent = `${mastered} / ${items.length} mastered`;
+  $('progPct').textContent = `${pct}%`;
+  $('progFill').style.width = `${pct}%`;
+  $('revCount').textContent = `${review} flagged for review`;
+}
+
+function renderSidebar() {
+  const list = $('chList');
+  list.innerHTML = '';
+  const allBtn = document.createElement('button');
+  allBtn.className = 'ch-btn' + (state.chId === 0 ? ' active' : '');
+  const visibleChapters = chapters.filter(c => state.cls === 'all' || c.cls === state.cls);
+  const visItems = visibleChapters.flatMap(c => c.items);
+  const visMastered = visItems.filter(i => progress[i.id] === 'mastered').length;
+  allBtn.innerHTML = `<span class="ch-name">All Chapters</span><span class="ch-stat">${visMastered}/${visItems.length}</span>`;
+  allBtn.onclick = () => { state.chId = 0; closeDrawer(); renderSidebar(); renderList(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  list.append(allBtn);
+
+  visibleChapters.forEach(c => {
+    const m = c.items.filter(i => progress[i.id] === 'mastered').length;
+    const btn = document.createElement('button');
+    btn.className = 'ch-btn' + (state.chId === c.id ? ' active' : '');
+    const name = document.createElement('span');
+    name.className = 'ch-name';
+    name.textContent = `${c.id}. ${c.short}`;
+    const stat = document.createElement('span');
+    stat.className = 'ch-stat' + (m === c.items.length ? ' done' : '');
+    stat.textContent = `${m}/${c.items.length}`;
+    btn.append(name, stat);
+    btn.onclick = () => { state.chId = c.id; closeDrawer(); renderSidebar(); renderList(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    list.append(btn);
+  });
+}
+
+function renderCardContent(card, it) {
+  if (card.dataset.rendered) return;
+  card.dataset.rendered = '1';
+  renderTex(card.querySelector('.tex-box'), it.tex, true);
+  buildVars(card.querySelector('.vars'), it.vars);
+}
+
+function syncCardVisual(card, id) {
+  const st = progress[id] || '';
+  card.classList.toggle('mastered', st === 'mastered');
+  card.classList.toggle('review', st === 'review');
+  const badge = card.querySelector('.st-badge');
+  badge.className = 'st-badge' + (st === 'mastered' ? ' ok' : st === 'review' ? ' rev' : '');
+  badge.textContent = st === 'mastered' ? '✓ Mastered' : st === 'review' ? '⚑ Review' : '';
+  badge.style.display = st ? '' : 'none';
+  card.querySelector('.act.ok').classList.toggle('on', st === 'mastered');
+  card.querySelector('.act.rev').classList.toggle('on', st === 'review');
+}
+
+function renderList() {
+  const app = $('app');
+  const filtered = getFiltered();
+  $('countLbl').textContent = `Showing ${filtered.length} of ${items.length}`;
+  app.innerHTML = '';
+  if (!filtered.length) {
+    app.innerHTML = `<div class="empty"><strong>No matching formulas</strong><p>Try clearing your search or status filter.</p></div>`;
+    return;
+  }
+
+  const byCh = new Map();
+  filtered.forEach(it => {
+    if (!byCh.has(it.chId)) byCh.set(it.chId, []);
+    byCh.get(it.chId).push(it);
+  });
+
+  byCh.forEach((chItems, chId) => {
+    const ch = chapters[chId - 1];
+    const sec = document.createElement('section');
+    sec.className = 'ch-section';
+    const done = ch.items.filter(i => progress[i.id] === 'mastered').length;
+    sec.innerHTML = `<div class="ch-head"><h2></h2><span class="meta">${done}/${ch.items.length} mastered</span></div>`;
+    sec.querySelector('h2').textContent = ch.title;
+
+    chItems.forEach(it => {
+      const card = document.createElement('article');
+      card.className = 'card' + (state.revealAll ? ' open' : '');
+      card.innerHTML = `
+        <div class="q">
+          <span class="num">#${it.id}</span>
+          <span class="tag ${it.lvl}">${it.lvl === 'B' ? 'Basic' : 'Adv'}</span>
+          <span class="desc"></span>
+          <span class="st-badge"></span>
+          <span class="chev">▼</span>
+        </div>
+        <div class="ans">
+          <div class="tex-box"></div>
+          <div class="vars-title">Variables &amp; Constants</div>
+          <div class="vars"></div>
+          <div class="card-actions">
+            <button class="act rev">⚑ Review</button>
+            <button class="act ok">✓ Got it</button>
+          </div>
+        </div>`;
+      card.querySelector('.desc').textContent = it.desc;
+      syncCardVisual(card, it.id);
+      if (state.revealAll) renderCardContent(card, it);
+
+      card.querySelector('.q').onclick = () => {
+        card.classList.toggle('open');
+        if (card.classList.contains('open')) renderCardContent(card, it);
+      };
+      card.querySelector('.act.ok').onclick = () => {
+        setStatus(it.id, 'mastered');
+        if (state.st !== 'all') renderList(); else syncCardVisual(card, it.id);
+      };
+      card.querySelector('.act.rev').onclick = () => {
+        setStatus(it.id, 'review');
+        if (state.st !== 'all') renderList(); else syncCardVisual(card, it.id);
+      };
+      sec.append(card);
+    });
+    app.append(sec);
+  });
+}
+
+/* Flashcard Modal */
+function openFlashcards() {
+  const list = getFiltered();
+  if (!list.length) return;
+  fc.deck = [...list];
+  fc.idx = 0;
+  fc.shown = false;
+  $('fcModal').classList.add('open');
+  renderFlashcard();
+}
+function closeFlashcards() {
+  $('fcModal').classList.remove('open');
+  renderList();
+}
+function renderFlashcard() {
+  const it = fc.deck[fc.idx];
+  $('fcCounter').textContent = `Card ${fc.idx + 1} / ${fc.deck.length}`;
+  const st = progress[it.id] || '';
+  $('fcOk').classList.toggle('on', st === 'mastered');
+  $('fcRev').classList.toggle('on', st === 'review');
+
+  const body = $('fcBody');
+  body.innerHTML = `
+    <div class="fc-meta">
+      <span class="tag ${it.lvl}">${it.lvl === 'B' ? 'Basic' : 'Adv'}</span>
+      <span>#${it.id} · ${it.chShort}</span>
+      ${st ? `<span class="st-badge ${st === 'mastered' ? 'ok' : 'rev'}">${st === 'mastered' ? '✓ Mastered' : '⚑ Review'}</span>` : ''}
+    </div>
+    <p class="fc-q"></p>
+    <div id="fcSlot"></div>`;
+  body.querySelector('.fc-q').textContent = it.desc;
+  const slot = $('fcSlot');
+  if (!fc.shown) {
+    const btn = document.createElement('button');
+    btn.className = 'fc-reveal-btn';
+    btn.textContent = 'Click or press Space to reveal formula';
+    btn.onclick = () => { fc.shown = true; renderFlashcard(); };
+    slot.append(btn);
+  } else {
+    slot.innerHTML = `<div class="tex-box"></div><div class="vars-title">Variables &amp; Constants</div><div class="vars"></div>`;
+    renderTex(slot.querySelector('.tex-box'), it.tex, true);
+    buildVars(slot.querySelector('.vars'), it.vars);
+  }
+}
+function stepFc(delta) {
+  fc.idx = (fc.idx + delta + fc.deck.length) % fc.deck.length;
+  fc.shown = false;
+  renderFlashcard();
+}
+
+/* Events */
+$('clsTabs').onclick = e => {
+  const b = e.target.closest('.cls-tab');
+  if (!b) return;
+  state.cls = b.dataset.cls;
+  state.chId = 0;
+  document.querySelectorAll('.cls-tab').forEach(x => x.classList.toggle('active', x === b));
+  renderSidebar(); renderList();
+};
+document.querySelectorAll('[data-lvl]').forEach(b => b.onclick = () => {
+  state.lvl = b.dataset.lvl;
+  document.querySelectorAll('[data-lvl]').forEach(x => x.classList.toggle('active', x === b));
+  renderList();
+});
+document.querySelectorAll('[data-st]').forEach(b => b.onclick = () => {
+  state.st = b.dataset.st;
+  document.querySelectorAll('[data-st]').forEach(x => x.classList.toggle('active', x === b));
+  renderList();
+});
+$('search').oninput = e => { state.q = e.target.value; renderList(); };
+$('togBtn').onclick = () => {
+  state.revealAll = !state.revealAll;
+  $('togBtn').textContent = state.revealAll ? 'Hide All' : 'Reveal All';
+  renderList();
+};
+$('resetBtn').onclick = () => {
+  if (!confirm('Clear all mastered and review progress?')) return;
+  progress = {};
+  localStorage.removeItem(STORE_KEY);
+  updateStats(); renderSidebar(); renderList();
+};
+
+/* Theme */
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  $('themeBtn').textContent = t === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem(THEME_KEY, t);
+}
+applyTheme(localStorage.getItem(THEME_KEY) || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'));
+$('themeBtn').onclick = () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+
+/* Drawer */
+const closeDrawer = () => { $('sidebar').classList.remove('open'); $('backdrop').classList.remove('open'); };
+$('menuBtn').onclick = () => { $('sidebar').classList.add('open'); $('backdrop').classList.add('open'); };
+$('backdrop').onclick = closeDrawer;
+
+/* Flashcard Controls & Keyboard */
+$('fcBtn').onclick = openFlashcards;
+$('fcClose').onclick = closeFlashcards;
+$('fcModal').onclick = e => { if (e.target === $('fcModal')) closeFlashcards(); };
+$('fcPrev').onclick = () => stepFc(-1);
+$('fcNext').onclick = () => stepFc(1);
+$('fcShuffle').onclick = () => {
+  for (let i = fc.deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fc.deck[i], fc.deck[j]] = [fc.deck[j], fc.deck[i]];
+  }
+  fc.idx = 0; fc.shown = false; renderFlashcard();
+};
+$('fcOk').onclick = () => { setStatus(fc.deck[fc.idx].id, 'mastered'); stepFc(1); };
+$('fcRev').onclick = () => { setStatus(fc.deck[fc.idx].id, 'review'); stepFc(1); };
+
+document.addEventListener('keydown', e => {
+  const modalOpen = $('fcModal').classList.contains('open');
+  if (e.key === '/' && !modalOpen && document.activeElement !== $('search')) {
+    e.preventDefault(); $('search').focus(); return;
+  }
+  if (!modalOpen) return;
+  if (e.key === 'Escape') closeFlashcards();
+  else if (e.key === ' ') { e.preventDefault(); fc.shown = !fc.shown; renderFlashcard(); }
+  else if (e.key === 'ArrowRight') stepFc(1);
+  else if (e.key === 'ArrowLeft') stepFc(-1);
+  else if (e.key === '2') { setStatus(fc.deck[fc.idx].id, 'mastered'); stepFc(1); }
+  else if (e.key === '1') { setStatus(fc.deck[fc.idx].id, 'review'); stepFc(1); }
+});
+
+/* Init */
+updateStats();
+renderSidebar();
+renderList();
+</script>
+</body>
+</html>
